@@ -1,48 +1,26 @@
-pool: art: query FAILED (IncompleteRead(0 bytes read)); domain skipped this cycle
-pool: music: 400 candidates (of 4000 above threshold)
-pool: literature: query FAILED (Expecting ':' delimiter: line 23426 column 16 (char 638976)); domain skipped this cycle
-pool: philosophy: 400 candidates (of 1552 above threshold)
-pool: science: 400 candidates (of 2390 above threshold)
-pool: architecture: 400 candidates (of 1965 above threshold)
-pool: pageviews 0/1600
-pool: pageviews 200/1600
-pool: pageviews 400/1600
-pool: pageviews 600/1600
-pool: pageviews 800/1600
-pool: pageviews 1000/1600
+pool: art: 30 candidates (of 894 above threshold)
+pool: music: 30 candidates (of 4000 above threshold)
+pool: literature: 30 candidates (of 1817 above threshold)
+pool: philosophy: 30 candidates (of 1552 above threshold)
+pool: science: 30 candidates (of 2390 above threshold)
+pool: architecture: 30 candidates (of 1965 above threshold)
+pool: pageviews 0/180
+123 admissible candidates; trying top 40
+trying Q18201640 Wikipedia Monument (score 3.047, art, elsewhere)
 Traceback (most recent call last):
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 89, in <module>
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 91, in <module>
     main()
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 66, in main
-    pool = select.load_or_build_pool(DATA / "pool.json", log, force=args.rebuild_pool)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/select.py", line 184, in load_or_build_pool
-    pool = build_pool(log)
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/select.py", line 151, in build_pool
-    c["pageviews"] = S.pageviews_12m(c["enwiki"])
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/sources.py", line 135, in pageviews_12m
-    data = _get(
-           ^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/sources.py", line 30, in _get
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 72, in main
+    publish_one(pool, led, when)
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 33, in publish_one
+    card = compose.build_card(cand, EDITORIAL, when.isoformat(timespec="seconds"), log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 231, in build_card
+    draft = write(title, cand["domain"], facts, cand["qid"], editorial_dir, log)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 198, in write
+    draft = claude_write(title, domain, facts, feedback)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 171, in claude_write
+    raise RuntimeError("ANTHROPIC_API_KEY not set and no editorial override exists")
+RuntimeError: ANTHROPIC_API_KEY not set and no editorial override exists
