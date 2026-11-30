@@ -1,0 +1,61 @@
+{
+ "qid": "Q10602562",
+ "title": "Norra skenet — Ernst Nordin, 1969",
+ "domain": "art",
+ "century": 20,
+ "region": "west",
+ "country": "Q34",
+ "creator_qid": "Q3057366",
+ "links": [
+  "Q3057366"
+ ],
+ "part_of": [],
+ "sitelinks": 27,
+ "pageviews": 359,
+ "residual": -4.628,
+ "score": 4.056,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Norra_skenet",
+ "media": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Tirake_Metal_Che_Zaad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 1200,
+  "height": 1600,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tirake_Metal_Che_Zaad.jpg",
+  "title": "Tirake Metal Che Zaad",
+  "author": "Yogb21 at en.wikipedia",
+  "source": "https://commons.wikimedia.org/wiki/File:Tirake_Metal_Che_Zaad.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Norra_skenet"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q10602562"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Norra_skenet"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Norra skenet",
+  "wd:description": "sculpture by the artist Ernst Nordin and a symbol of Umeå University",
+  "wd:P31": "instance of: sculpture",
+  "wd:P170": "creator: Ernst Nordin",
+  "wd:P571": "inception: 1969",
+  "wd:P17": "country: Sweden",
+  "wd:P131": "located in: Umeå Municipality",
+  "wd:P276": "location: Umeå University",
+  "wd:P186": "material: stainless steel",
+  "wd:P136": "genre: public art",
+  "wd:sitelinks": "Wikipedia language editions: 27"
+ },
+ "created_at": "2026-11-30T15:07:20+00:00"
+}

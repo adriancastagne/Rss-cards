@@ -1,13 +1,49 @@
+pool: art: a query FAILED (JSONDecodeError('Invalid control character at: line 8297 column 59 (char 229399)')); continuing
+pool: art: 171 candidates (of 171 above threshold)
+pool: music: a query FAILED (JSONDecodeError('Expecting value: line 52890 column 22 (char 1449984)')); continuing
+pool: music: no rows; domain skipped this cycle
+pool: literature: a query FAILED (JSONDecodeError('Invalid control character at: line 24938 column 94 (char 679959)')); continuing
+pool: literature: no rows; domain skipped this cycle
+pool: aphorism: 200 candidates (of 4389 above threshold)
+pool: philosophy: a query FAILED (JSONDecodeError('Expecting property name enclosed in double quotes: line 6103 column 8 (char 163840)')); continuing
+pool: philosophy: no rows; domain skipped this cycle
+pool: science: 200 candidates (of 2319 above threshold)
+pool: architecture: a query FAILED (JSONDecodeError('Invalid control character at: line 24966 column 36 (char 679959)')); continuing
+pool: architecture: no rows; domain skipped this cycle
+pool: pageviews 0/571
+pool: pageviews 200/571
+pool: pageviews 400/571
 ANTHROPIC_API_KEY not set: saving dossiers; text will be written by hand into editorial/
-950 admissible candidates; trying top 40
-trying Q1143049 Château de Montsoreau (score 4.569, architecture, west)
-skip Q1143049: required link failed
-trying Q2844 Brasília (score 3.803, architecture, elsewhere)
-skip Q2844: required link failed
-trying Q327195 Edgar de Wahl (score 3.607, science, elsewhere)
-dossier saved: Edgar de Wahl (1867–1948)
-no published cards yet: feed unchanged
-
-No cards yet.
-
-Link check: every URL in the feed returned HTTP 200.
+201 admissible candidates; trying top 40
+trying Q10509958 Grön eld (score 4.107, art, west)
+skip Q10509958: required link failed
+trying Q10602562 Norra skenet (score 4.056, art, west)
+dossier saved: Norra skenet — Ernst Nordin, 1969
+200 admissible candidates; trying top 40
+trying Q10509958 Grön eld (score 4.107, art, west)
+skip Q10509958: required link failed
+trying Q4115189 Wikipedia:Wikidata/Wikidata Sandbox (score 3.759, art, elsewhere)
+Traceback (most recent call last):
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 195, in <module>
+    main()
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 170, in main
+    make_dossiers(pool, led, args.count, now, log)
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 88, in make_dossiers
+    d = compose.gather(cand, log)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 257, in gather
+    facts = fact_sheet(entity, cand, extra)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 46, in fact_sheet
+    vals = [t for t in (_value_text(v, labels) for v in S.claim_values(entity, p)[:8]) if t]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 46, in <genexpr>
+    vals = [t for t in (_value_text(v, labels) for v in S.claim_values(entity, p)[:8]) if t]
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 28, in _value_text
+    return S.format_time(v)
+           ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/sources.py", line 123, in format_time
+    return f"{date(2000, mo, d).strftime('%-d %B')} {y}{era}"
+              ^^^^^^^^^^^^^^^^^
+ValueError: day is out of range for month
