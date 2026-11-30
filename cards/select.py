@@ -124,13 +124,17 @@ def describe(entity, domain, people, countries):
     }
 
 
-def build_pool(log=print):
+def build_pool(log=print, cache_path=None):
     cands, seen = [], set()
-    for domain, query in config.DOMAINS.items():
-        try:
-            rows = S.sparql(query)
-        except Exception as e:  # a timeout in one domain should not stop the run
-            log(f"pool: {domain}: query FAILED ({e}); domain skipped this cycle")
+    for domain, queries in config.DOMAINS.items():
+        rows = []
+        for query in (queries if isinstance(queries, list) else [queries]):
+            try:
+                rows += S.sparql(query)
+            except Exception as e:  # a timeout in one query should not stop the run
+                log(f"pool: {domain}: a query FAILED ({e!r}); continuing")
+        if not rows:
+            log(f"pool: {domain}: no rows; domain skipped this cycle")
             continue
         rows.sort(key=lambda r: -int(r["sl"]))
         n = 0
@@ -147,10 +151,33 @@ def build_pool(log=print):
             if n >= config.PAGEVIEW_SAMPLE_PER_DOMAIN:
                 break
         log(f"pool: {domain}: {n} candidates (of {len(rows)} above threshold)")
+    cache = {}
+    if cache_path:
+        try:
+            with open(cache_path) as f:
+                cache = json.load(f)
+            if cache.get("_month") != date.today().strftime("%Y-%m"):
+                cache = {}
+        except (FileNotFoundError, ValueError):
+            cache = {}
+    cache["_month"] = date.today().strftime("%Y-%m")
     for i, c in enumerate(cands):
-        c["pageviews"] = S.pageviews_12m(c["enwiki"])
+        if c["enwiki"] not in cache:
+            try:
+                cache[c["enwiki"]] = S.pageviews_12m(c["enwiki"])
+            except Exception as e:
+                log(f"pool: pageviews failed for {c['enwiki']!r} ({e!r}); candidate dropped")
+                cache[c["enwiki"]] = None
+        c["pageviews"] = cache[c["enwiki"]]
         if i % 200 == 0:
             log(f"pool: pageviews {i}/{len(cands)}")
+            if cache_path:
+                with open(cache_path, "w") as f:
+                    json.dump(cache, f)
+    if cache_path:
+        with open(cache_path, "w") as f:
+            json.dump(cache, f)
+    cands = [c for c in cands if c["pageviews"] is not None]
     ents = S.entities([c["qid"] for c in cands], props="claims")
     prelim = {}
     for c in cands:
@@ -181,7 +208,7 @@ def load_or_build_pool(path, log=print, force=False):
             return pool
     except (FileNotFoundError, KeyError, ValueError):
         pass
-    pool = build_pool(log)
+    pool = build_pool(log, cache_path=str(path).replace("pool.json", "pageviews_cache.json"))
     with open(path, "w") as f:
         json.dump(pool, f, ensure_ascii=False)
     return pool

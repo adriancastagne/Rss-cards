@@ -4,6 +4,7 @@ Everything returns plain dicts; nothing here makes editorial decisions.
 """
 
 import html
+import http.client
 import json
 import re
 import time
@@ -17,7 +18,7 @@ from . import config
 _last_call = {}
 
 
-def _get(url, params=None, accept="application/json", host_delay=0.05, retries=3):
+def _get(url, params=None, accept="application/json", host_delay=0.15, retries=6):
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
     host = urllib.parse.urlparse(url).netloc
@@ -31,10 +32,17 @@ def _get(url, params=None, accept="application/json", host_delay=0.05, retries=3
                 _last_call[host] = time.time()
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
+            _last_call[host] = time.time()
             if e.code == 404:
                 return None
             if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                time.sleep(5 * (attempt + 1))
+                retry_after = e.headers.get("Retry-After", "")
+                time.sleep(int(retry_after) if retry_after.isdigit() else 15 * 2 ** attempt)
+                continue
+            raise
+        except (http.client.IncompleteRead, json.JSONDecodeError, TimeoutError, ConnectionError):
+            if attempt < retries - 1:
+                time.sleep(20 * (attempt + 1))
                 continue
             raise
         except urllib.error.URLError:
@@ -48,7 +56,7 @@ def _get(url, params=None, accept="application/json", host_delay=0.05, retries=3
 
 def sparql(query):
     data = _get("https://query.wikidata.org/sparql", {"query": query, "format": "json"},
-                accept="application/sparql-results+json", host_delay=1.0)
+                accept="application/sparql-results+json", host_delay=2.0, retries=3)
     return [{k: v["value"] for k, v in row.items()} for row in data["results"]["bindings"]]
 
 

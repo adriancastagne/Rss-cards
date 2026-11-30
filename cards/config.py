@@ -38,13 +38,12 @@ SHORTLIST = 40
 # ---- Domains: stage-1 SPARQL returns ?item ?sl ?article (English Wikipedia URL) ----
 _EN = "?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/> ."
 DOMAINS = {
-    "art": f"""
+    "art": [f"""
 SELECT DISTINCT ?item ?sl ?article WHERE {{
-  VALUES ?cls {{ wd:Q3305213 wd:Q860861 wd:Q93184 wd:Q11060274 }}
-  ?item wdt:P31 ?cls; wikibase:sitelinks ?sl.
+  ?item wdt:P31 wd:{cls}; wikibase:sitelinks ?sl.
   FILTER(?sl >= 15)
   {_EN}
-}} LIMIT 4000""",
+}} LIMIT 3000""" for cls in ("Q3305213", "Q860861", "Q93184", "Q11060274")],
     "music": f"""
 SELECT DISTINCT ?item ?sl ?article WHERE {{
   ?item wdt:P86 ?composer; wikibase:sitelinks ?sl.
@@ -52,13 +51,13 @@ SELECT DISTINCT ?item ?sl ?article WHERE {{
   MINUS {{ VALUES ?x {{ wd:Q11424 wd:Q5398426 wd:Q7889 wd:Q482994 wd:Q134556 wd:Q7366 wd:Q24862 wd:Q506240 }} ?item wdt:P31 ?x. }}
   {_EN}
 }} LIMIT 4000""",
-    "literature": f"""
+    "literature": [f"""
 SELECT DISTINCT ?item ?sl ?article WHERE {{
-  VALUES ?cls {{ wd:Q7725634 wd:Q5185279 wd:Q8261 wd:Q25379 wd:Q49084 }}
-  ?item wdt:P31 ?cls; wdt:P50 ?author; wikibase:sitelinks ?sl.
+  ?item wdt:P31 wd:{cls}; wikibase:sitelinks ?sl.
   FILTER(?sl >= 20)
+  ?item wdt:P50 ?author.
   {_EN}
-}} LIMIT 4000""",
+}} LIMIT 3000""" for cls in ("Q7725634", "Q5185279", "Q8261", "Q25379", "Q49084")],
     "philosophy": f"""
 SELECT DISTINCT ?item ?sl ?article WHERE {{
   ?item wdt:P31 wd:Q5; wdt:P106 wd:Q4964182; wikibase:sitelinks ?sl.
