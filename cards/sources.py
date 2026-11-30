@@ -240,3 +240,18 @@ def url_ok(url):
         except Exception:
             continue
     return False
+
+
+# ---------- Wikiquote ----------
+
+def wikiquote_page(title, limit=14000):
+    """Plain text of an English Wikiquote page, cut before Disputed/Misattributed/'Quotes about'."""
+    d = _get("https://en.wikiquote.org/w/api.php", {
+        "action": "query", "prop": "extracts", "explaintext": 1, "exlimit": 1, "redirects": 1,
+        "titles": title, "format": "json", "formatversion": 2})
+    pages = (d or {}).get("query", {}).get("pages", [])
+    if not pages or pages[0].get("missing") or not pages[0].get("extract"):
+        return None
+    text = pages[0]["extract"]
+    cut = min([i for i in (text.find(m) for m in config.WIKIQUOTE_CUT) if i != -1] or [len(text)])
+    return {"text": text[:cut][:limit], "url": "https://en.wikiquote.org/wiki/" + urllib.parse.quote(pages[0]["title"].replace(" ", "_"))}

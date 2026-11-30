@@ -17,6 +17,12 @@ Give **one concrete thing** to look at, listen for or think about while experien
 - Good: name a specific feature and say where to find it.
 - Bad: "Take in the overall atmosphere."
 
+## Aphorism cards
+
+An aphorism card quotes **one** short saying, at most 45 words, copied exactly from the sourced part of the author's English Wikiquote page. Disputed, misattributed and unsourced quotations never reach the model. The card names the work the saying comes from. The "why" says what the saying does or what it answers. The "notice" gives one thing to test it against, such as a case it fits and one it doesn't. The validator rejects any quotation that isn't found word for word in the sourced text.
+
+Authors are limited to those who died before 1955. Some Wikiquote entries are modern translations, which may carry their own copyright. The review sheet shows each quotation and its work so you can drop any that look doubtful.
+
 ## Facts and sourcing
 
 - Every factual statement must come from the fact sheet, and each part cites the keys it used (for example `wd:P571` or `met:medium`).

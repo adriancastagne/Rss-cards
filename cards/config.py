@@ -83,7 +83,23 @@ SELECT DISTINCT ?item ?sl ?article WHERE {{
   {_EN}
 }} LIMIT 4000""",
 }
-PERSON_DOMAINS = {"philosophy", "science"}
+# Aphorisms: authors who died before 1955 (public domain in most countries) with an
+# English Wikiquote page. The aphorism itself is chosen later from that page.
+DOMAINS["aphorism"] = [f"""
+SELECT DISTINCT ?item ?sl ?article WHERE {{
+  ?item wdt:P31 wd:Q5; wdt:P106 wd:{occ}; wdt:P570 ?died; wikibase:sitelinks ?sl.
+  FILTER(?died < "1955-01-01T00:00:00Z"^^xsd:dateTime && ?sl >= 20)
+  ?wq schema:about ?item; schema:isPartOf <https://en.wikiquote.org/> .
+  {_EN}
+}} LIMIT 3000""" for occ in ("Q36180", "Q4964182", "Q6625963", "Q49757")]
+# philosophers who are also aphorists are claimed by "aphorism" first (dedupe is first-come)
+DOMAINS = {k: DOMAINS[k] for k in ("art", "music", "literature", "aphorism", "philosophy", "science", "architecture")}
+PERSON_DOMAINS = {"philosophy", "science", "aphorism"}
+APHORISM_MAX_WORDS = 45
+WIKIQUOTE_CUT = ("== Disputed", "== Misattributed", "== Quotes about", "== Attributed", "== See also",
+                 "== External links", "== Notes", "== References", "== Further reading", "== Footnotes")
+REVIEW_BATCH_FIRST = 5
+REVIEW_BATCH_NEXT = 10
 
 # ---- Region ----
 # "Outside Western Europe and North America": North America here means the US and

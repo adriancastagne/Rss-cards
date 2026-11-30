@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape as xesc, quoteattr
 from . import config
 
 DOMAIN_LABEL = {"art": "Art", "music": "Music", "literature": "Literature",
-                "philosophy": "Philosophy", "science": "Science", "architecture": "Architecture"}
+                "philosophy": "Philosophy", "aphorism": "Aphorism", "science": "Science", "architecture": "Architecture"}
 
 
 def card_html(c):
@@ -20,6 +20,8 @@ def card_html(c):
         f'<figure><a href="{escape(m["page"])}"><img src="{escape(m["url"])}" alt="{escape(m["title"])}"'
         + (f' width="{m["width"]}"' if m.get("width") else "") + ' /></a>'
         f'<figcaption>{credit}</figcaption></figure>',
+        (f'<blockquote><p>{escape(c["aphorism"]["text"])}</p><footer>— {escape(c["title"].split(" (")[0])}, '
+         f'<cite>{escape(c["aphorism"]["work"])}</cite></footer></blockquote>') if c.get("aphorism") else "",
         f'<p>{escape(c["why"]["text"])}</p>',
         f'<p><strong>Notice:</strong> {escape(c["notice"]["text"])}</p>',
     ]
@@ -46,7 +48,8 @@ def build(cards, now=None):
         m = c["media"]
         pub = format_datetime(datetime.fromisoformat(c["published_at"]))
         dims = "".join(f' {k}="{m[k]}"' for k in ("width", "height") if m.get(k))
-        summary = f'{c["why"]["text"]} Notice: {c["notice"]["text"]}'
+        lead = f'“{c["aphorism"]["text"]}” ' if c.get("aphorism") else ""
+        summary = f'{lead}{c["why"]["text"]} Notice: {c["notice"]["text"]}'
         html = card_html(c).replace("]]>", "]]]]><![CDATA[>")
         items.append(f"""  <item>
     <title>{xesc(c["title"])}</title>

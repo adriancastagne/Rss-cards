@@ -99,6 +99,57 @@ class ValidatorTests(unittest.TestCase):
             self.assertIn(needle, errs)
 
 
+class AphorismTests(unittest.TestCase):
+    page = "== Works ==\n* \u201cThe unexamined life is not worth living.\u201d \u2014 Apology\n* He who has a why can bear almost any how."
+    facts = {"wq:page": page, "wd:P569": "born: 1844"}
+
+    def draft(self, text, work="Twilight of the Idols"):
+        return {"aphorism": {"text": text, "work": work, "sources": ["wq:page"]},
+                "why": {"text": "It treats purpose as endurance.", "sources": ["wd:P569"]},
+                "notice": {"text": "Test it against a task you dislike.", "sources": ["wd:P569"]}}
+
+    def test_verbatim_quote_passes_even_with_curly_quotes(self):
+        self.assertEqual(compose.validate(self.draft("He who has a why can bear almost any how."), self.facts), [])
+        self.assertEqual(compose.validate(self.draft("The unexamined life is not worth living."), self.facts), [])
+
+    def test_invented_or_altered_quote_fails(self):
+        errs = compose.validate(self.draft("He who has a reason can bear almost any burden."), self.facts)
+        self.assertTrue(any("verbatim" in e for e in errs))
+
+    def test_missing_work_and_overlong_fail(self):
+        errs = " | ".join(compose.validate(self.draft("word " * 60, work=""), self.facts))
+        self.assertIn("aphorism 60 words", errs)
+        self.assertIn("name the work", errs)
+
+
+class ReviewFlowTests(unittest.TestCase):
+    def test_stage_then_approve_and_reject(self):
+        import json as _json
+        import run as runmod
+        pool = synthetic_pool(80)
+        t = datetime(2026, 11, 30, 13, 41, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            led = ledger.Ledger(tmp / "l.sqlite")
+            cards = [fake_card(c, t - timedelta(days=i)) for i, c in enumerate(pool["candidates"][:5])]
+            for c in cards:
+                led.add(c, "staged")
+            self.assertEqual(len(led.all_cards()), 0)  # nothing public yet
+            self.assertEqual(len(led.staged_cards()), 5)
+            self.assertEqual(len(led.recent(30)), 5)    # but staged cards still count for balance
+            runmod.REVIEW_DIR, runmod.DATA = tmp, tmp
+            (tmp / "decisions.json").write_text(_json.dumps(
+                {"id": 1, "approve": "all", "except": [cards[2]["qid"]]}))
+            runmod.apply_decision(led, lambda *_: None)
+            self.assertEqual(len(led.all_cards()), 4)
+            self.assertEqual(len(led.recent(30)), 4)    # rejected card leaves the window
+            self.assertIn(cards[2]["qid"], led.published_qids())  # ...but is never picked again
+            runmod.apply_decision(led, lambda *_: None)  # same id: no-op
+            self.assertEqual(len(led.all_cards()), 4)
+            from cards import review
+            self.assertIn("Cards awaiting", review.sheet(led.staged_cards(), 4))
+
+
 class FeedTests(unittest.TestCase):
     def test_feed_is_well_formed_rss_with_media(self):
         pool = synthetic_pool(60)
@@ -114,6 +165,9 @@ class FeedTests(unittest.TestCase):
             self.assertIsNotNone(it.find(tag), tag)
         self.assertIn("]]>", it.find("content:encoded", ns).text.replace("&lt;", "<") + "]]>")
         self.assertIn("<b>markup</b>".replace("<", "&lt;").replace(">", "&gt;"), it.find("content:encoded", ns).text)
+        cards[1]["aphorism"] = {"text": "A short saying.", "work": "Some Work", "sources": ["wq:page"]}
+        self.assertIn("<blockquote>", feed.card_html(cards[1]))
+        ET.fromstring(feed.build(cards).encode())
         mc = it.find("media:content", ns)
         self.assertEqual(mc.get("medium"), "image")
         self.assertIsNotNone(mc.find("media:license", ns))

@@ -48,6 +48,12 @@ def fact_sheet(entity, cand, extra_facts):
             facts[f"wd:{p}"] = f"{name}: " + "; ".join(vals)
     facts["wd:sitelinks"] = f"Wikipedia language editions: {cand['sitelinks']}"
     facts.update(extra_facts)
+    if cand["domain"] == "aphorism":
+        wq = (entity.get("sitelinks", {}).get("enwikiquote") or {}).get("title") or cand["enwiki"]
+        page = S.wikiquote_page(wq)
+        if page:
+            facts["wq:page"] = page["text"]
+            facts["wq:url"] = page["url"]
     if cand.get("anniversary"):
         a = cand["anniversary"]
         facts["calc:anniversary"] = f"{a['years']} years on {a['date']} since {config.FACT_PROPS.get(a['prop'], a['prop'])}"
@@ -123,8 +129,26 @@ def _numbers(text):
     return set(re.findall(r"\d+(?:[.,]\d+)?", text))
 
 
+def _norm(t):
+    t = (t or "").lower().replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    t = t.replace("\u2013", "-").replace("\u2014", "-")
+    return re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"\s+", " ", t)).strip()
+
+
 def validate(draft, facts):
     errs = []
+    apo = draft.get("aphorism")
+    if "wq:page" in facts:
+        if not apo or not apo.get("text"):
+            errs.append("missing aphorism")
+        else:
+            n = len(apo["text"].split())
+            if n > config.APHORISM_MAX_WORDS:
+                errs.append(f"aphorism {n} words > {config.APHORISM_MAX_WORDS}")
+            if _norm(apo["text"]) not in _norm(facts["wq:page"]):
+                errs.append("aphorism is not verbatim in the sourced part of the Wikiquote page")
+            if not apo.get("work"):
+                errs.append("aphorism: name the work it comes from")
     for part in ("why", "notice"):
         p = draft.get(part) or {}
         if not p.get("text"):
@@ -140,8 +164,11 @@ def validate(draft, facts):
     if words > MAX_WORDS:
         errs.append(f"{words} words > {MAX_WORDS}")
     sheet_numbers = set()
-    for v in facts.values():
-        sheet_numbers |= _numbers(str(v))
+    for k, v in facts.items():
+        if not k.startswith("wq:"):
+            sheet_numbers |= _numbers(str(v))
+    if apo and apo.get("work"):
+        sheet_numbers |= _numbers(apo["work"])
     stray = {n for n in _numbers(text) if n not in sheet_numbers}
     if stray:
         errs.append(f"numbers not in fact sheet: {sorted(stray)}")
@@ -159,9 +186,16 @@ DOMAIN: {domain}
 FACT SHEET (the only facts you may state; cite the keys you use):
 {facts}
 
-Return only JSON:
-{{"why": {{"text": "...", "sources": ["key", ...]}},
+{extra}Return only JSON:
+{{{aph}"why": {{"text": "...", "sources": ["key", ...]}},
   "notice": {{"text": "...", "sources": ["key", ...]}}}}
+"""
+
+APHORISM_RULES = """This is an APHORISM card. Choose ONE short aphorism from the Wikiquote text in wq:page (it contains
+only sourced quotations; disputed and misattributed ones were removed). Copy it exactly, character for character,
+at most 45 words, and name the work it comes from. Prefer the sharpest self-contained sentence or two. Then "why"
+says what the aphorism does or what it answers (use only the fact sheet for facts about the author or the
+period); "notice" gives one thing to test the aphorism against. Cite wq:page for the aphorism.
 """
 
 
@@ -169,11 +203,14 @@ def claude_write(title, domain, facts, feedback=None):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY not set and no editorial override exists")
+    aph = "wq:page" in facts
     prompt = PROMPT.format(style=STYLE, title=title, domain=domain,
-                           facts=json.dumps(facts, ensure_ascii=False, indent=1))
+                           facts=json.dumps(facts, ensure_ascii=False, indent=1),
+                           extra=("\n" + APHORISM_RULES + "\n") if aph else "",
+                           aph='"aphorism": {"text": "...", "work": "...", "sources": ["wq:page"]},\n  ' if aph else "")
     if feedback:
         prompt += f"\nYour previous draft was rejected: {feedback}. Fix exactly these problems."
-    body = json.dumps({"model": config.ANTHROPIC_MODEL, "max_tokens": 800,
+    body = json.dumps({"model": config.ANTHROPIC_MODEL, "max_tokens": 1000,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -228,6 +265,11 @@ def build_card(cand, editorial_dir, published_at, log=print, check_links=True):
         links = [(n, u) for n, u in links if S.url_ok(u)]
         if video and not S.url_ok(video["page"]):
             video = None
+    if cand["domain"] == "aphorism" and "wq:page" not in facts:
+        log(f"skip {cand['qid']}: no sourced Wikiquote text")
+        return None
+    if "wq:url" in facts:
+        links.insert(2, ("Wikiquote", facts["wq:url"]))
     draft = write(title, cand["domain"], facts, cand["qid"], editorial_dir, log)
     if not draft:
         return None
@@ -237,5 +279,7 @@ def build_card(cand, editorial_dir, published_at, log=print, check_links=True):
         "sitelinks": cand["sitelinks"], "pageviews": cand["pageviews"], "residual": round(cand["residual"], 3),
         "score": cand["score"], "anniversary": cand.get("anniversary"), "linked_to": cand.get("linked_to"),
         "published_at": published_at, "wikipedia": wiki, "media": media, "video": video,
-        "sources": links, "why": draft["why"], "notice": draft["notice"], "facts": facts,
+        "sources": links, "why": draft["why"], "notice": draft["notice"],
+        "aphorism": draft.get("aphorism"),
+        "facts": {k: v for k, v in facts.items() if k != "wq:page"},
     }

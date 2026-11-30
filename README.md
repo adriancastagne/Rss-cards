@@ -25,6 +25,17 @@ A curated RSS feed. Each card covers one work, idea or person from art, music, l
    - **Links:** the Wikipedia article, Wikidata, and whichever primary sources exist (Wikisource, IMSLP, Gutenberg, The Met, the Art Institute of Chicago, the Internet Archive, Commons). A video, when there is one, appears as a thumbnail that links out rather than an embed, because most feed readers strip embedded video.
    - **Link check:** a link that doesn't return HTTP 200 is dropped. If the Wikipedia link or the image fails, the candidate is skipped.
 
+## Review before publishing
+
+While `review/mode.txt` says `on`, new cards are **staged**, not published. They are reserved, so the same subject can't be picked again, and they count toward the balance rules, but they are not in the feed.
+- `review/pending.md` is the review sheet. It renders on GitHub, images included, and lists each card with its numbers, sources and (for aphorisms) the exact quotation and its work.
+- To decide, write `review/decisions.json`: `{"id": 1, "approve": "all", "except": ["Q123"], "reject": ["Q456"]}`. Each `id` is applied once, so raise it each time. Approved cards are published and dated now. Anything in `except` or `reject` is dropped and never chosen again.
+- Batch size: the first batch is 5, to calibrate the style. After that, batches of up to 10. Set `review/mode.txt` to `off` and scheduled runs publish straight to the feed.
+
+## Aphorisms
+
+A seventh field. Authors are those who died before 1955 with an English Wikiquote page. The model picks one saying from the sourced part of that page (disputed and misattributed quotations are cut off before it sees them), and the validator rejects any quotation that isn't found word for word in that text. Wikiquote entries may be modern translations with their own copyright, so check each aphorism on the review sheet.
+
 ## Checks on every run
 
 - A link check over every URL in the feed.
