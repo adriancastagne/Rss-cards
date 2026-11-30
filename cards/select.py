@@ -124,7 +124,8 @@ def describe(entity, domain, people, countries):
     }
 
 
-def build_pool(log=print, cache_path=None):
+def build_pool(log=print, cache_path=None, quick=False):
+    sample = config.QUICK_SAMPLE_PER_DOMAIN if quick else config.PAGEVIEW_SAMPLE_PER_DOMAIN
     cands, seen = [], set()
     for domain, queries in config.DOMAINS.items():
         rows = []
@@ -148,7 +149,7 @@ def build_pool(log=print, cache_path=None):
             cands.append({"qid": q, "domain": domain, "sitelinks": int(r["sl"]),
                           "enwiki": unquote(title).replace("_", " ")})
             n += 1
-            if n >= config.PAGEVIEW_SAMPLE_PER_DOMAIN:
+            if n >= sample:
                 break
         log(f"pool: {domain}: {n} candidates (of {len(rows)} above threshold)")
     cache = {}
@@ -196,19 +197,20 @@ def build_pool(log=print, cache_path=None):
         c.update(describe(ents.get(c["qid"], {}), c["domain"], people, countries))
     cands = [c for c in cands if c["has_image"]]
     score_pool(cands)
-    return {"built": date.today().isoformat(), "candidates": cands}
+    return {"built": date.today().isoformat(), "quick": quick, "candidates": cands}
 
 
-def load_or_build_pool(path, log=print, force=False):
+def load_or_build_pool(path, log=print, force=False, quick=False):
     try:
         with open(path) as f:
             pool = json.load(f)
         age = (date.today() - date.fromisoformat(pool["built"])).days
-        if not force and age <= config.POOL_MAX_AGE_DAYS:
+        # A quick pool is replaced by a full one as soon as a non-quick run starts.
+        if not force and age <= config.POOL_MAX_AGE_DAYS and (quick or not pool.get("quick")):
             return pool
     except (FileNotFoundError, KeyError, ValueError):
         pass
-    pool = build_pool(log, cache_path=str(path).replace("pool.json", "pageviews_cache.json"))
+    pool = build_pool(log, cache_path=str(path).replace("pool.json", "pageviews_cache.json"), quick=quick)
     with open(path, "w") as f:
         json.dump(pool, f, ensure_ascii=False)
     return pool

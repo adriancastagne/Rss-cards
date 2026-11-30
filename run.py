@@ -3,6 +3,7 @@
 
   python run.py                # publish one card dated now
   python run.py --count 10     # bootstrap: ten cards, back-dated one publication slot apart
+  python run.py --quick        # tiny pool, one card, about a minute: use for first tests
   python run.py --rebuild-pool # force a fresh candidate pool
   python run.py --feed-only    # regenerate feed/index/report without publishing
 """
@@ -54,6 +55,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--rebuild-pool", action="store_true")
+    ap.add_argument("--quick", action="store_true", help="tiny candidate pool for a fast test run")
     ap.add_argument("--feed-only", action="store_true")
     ap.add_argument("--interval-days", type=float, default=2.33, help="spacing for back-dated bootstrap cards")
     args = ap.parse_args()
@@ -63,7 +65,7 @@ def main():
     led = ledger.Ledger(DATA / "ledger.sqlite")
     pool = None
     if not args.feed_only:
-        pool = select.load_or_build_pool(DATA / "pool.json", log, force=args.rebuild_pool)
+        pool = select.load_or_build_pool(DATA / "pool.json", log, force=args.rebuild_pool, quick=args.quick)
         now = datetime.now(timezone.utc).replace(microsecond=0)
         for i in range(args.count):
             when = now - timedelta(days=args.interval_days * (args.count - 1 - i))

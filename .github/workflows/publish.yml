@@ -11,6 +11,10 @@ on:
       count:
         description: "Cards to publish (use 10 for the first run)"
         default: "1"
+      quick:
+        description: "Quick test: tiny pool, about a minute"
+        type: boolean
+        default: false
       rebuild_pool:
         description: "Force a fresh candidate pool"
         type: boolean
@@ -40,10 +44,12 @@ jobs:
         id: run
         run: |
           COUNT="${{ inputs.count }}"
-          if [ -z "$COUNT" ] && [ "${{ github.event_name }}" = push ]; then
+          QUICK="${{ inputs.quick }}"
+          if [ "${{ github.event_name }}" = push ]; then
             COUNT=$(python -c "import json; print(json.load(open('bootstrap.json'))['count'])")
+            QUICK=$(python -c "import json; print(str(json.load(open('bootstrap.json')).get('quick', False)).lower())")
           fi
-          python run.py --count "${COUNT:-1}" ${{ inputs.rebuild_pool && '--rebuild-pool' || '' }} 2>&1 | tee run.log
+          python run.py --count "${COUNT:-1}" ${{ inputs.rebuild_pool && '--rebuild-pool' || '' }} $([ "$QUICK" = true ] && echo --quick) 2>&1 | tee run.log
           exit ${PIPESTATUS[0]}
         continue-on-error: true
       - name: Commit ledger, pool and feed
@@ -53,7 +59,7 @@ jobs:
           mkdir -p data && cp run.log data/last_run.log
           git add data docs
           git diff --cached --quiet || git commit -m "Publish card $(date -u +%F)"
-          git push
+          git pull -q --rebase && git push
       - name: Validate feed with the W3C Feed Validation Service
         id: w3c
         continue-on-error: true

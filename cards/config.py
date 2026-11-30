@@ -33,6 +33,7 @@ W_ANNIV_ROUND = 1.2     # ... and it is a multiple of 25 years
 W_SAME_CREATOR = -1.5   # same creator in the current window
 MIN_CANON_PERCENTILE = 25
 PAGEVIEW_SAMPLE_PER_DOMAIN = 200
+QUICK_SAMPLE_PER_DOMAIN = 30   # --quick: tiny pool for a fast first card
 SHORTLIST = 40
 
 # ---- Domains: stage-1 SPARQL returns ?item ?sl ?article (English Wikipedia URL) ----

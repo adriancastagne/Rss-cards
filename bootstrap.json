@@ -1,1 +1,1 @@
-{"count": 10, "attempt": 3, "note": "Editing this file starts a one-off run that publishes this many cards."}
+{"count": 1, "quick": true, "attempt": 4, "note": "Editing this file starts a one-off run. quick=true uses a tiny candidate pool for speed."}
