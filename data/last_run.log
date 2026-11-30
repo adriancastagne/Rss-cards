@@ -1,26 +1,33 @@
-pool: art: 30 candidates (of 894 above threshold)
-pool: music: 30 candidates (of 4000 above threshold)
-pool: literature: 30 candidates (of 1817 above threshold)
-pool: philosophy: 30 candidates (of 1552 above threshold)
-pool: science: 30 candidates (of 2390 above threshold)
-pool: architecture: 30 candidates (of 1965 above threshold)
-pool: pageviews 0/180
-123 admissible candidates; trying top 40
-trying Q18201640 Wikipedia Monument (score 3.047, art, elsewhere)
+pool: art: 200 candidates (of 894 above threshold)
+pool: music: 200 candidates (of 4000 above threshold)
+pool: literature: 200 candidates (of 1817 above threshold)
+pool: aphorism: 200 candidates (of 4522 above threshold)
+pool: philosophy: 200 candidates (of 1552 above threshold)
+pool: science: 200 candidates (of 2390 above threshold)
+pool: architecture: 200 candidates (of 1965 above threshold)
+pool: pageviews 0/1400
+pool: pageviews 200/1400
+pool: pageviews 400/1400
+pool: pageviews 600/1400
+pool: pageviews 800/1400
+pool: pageviews 1000/1400
+pool: pageviews 1200/1400
+955 admissible candidates; trying top 40
+trying Q209719 Second Book of Samuel (score 5.301, literature, unknown)
 Traceback (most recent call last):
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 91, in <module>
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 133, in <module>
     main()
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 72, in main
-    publish_one(pool, led, when)
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 33, in publish_one
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 108, in main
+    publish_one(pool, led, when, status)
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 66, in publish_one
     card = compose.build_card(cand, EDITORIAL, when.isoformat(timespec="seconds"), log)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 231, in build_card
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 273, in build_card
     draft = write(title, cand["domain"], facts, cand["qid"], editorial_dir, log)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 198, in write
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 235, in write
     draft = claude_write(title, domain, facts, feedback)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 171, in claude_write
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 205, in claude_write
     raise RuntimeError("ANTHROPIC_API_KEY not set and no editorial override exists")
 RuntimeError: ANTHROPIC_API_KEY not set and no editorial override exists
