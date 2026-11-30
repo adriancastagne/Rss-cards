@@ -37,7 +37,7 @@ def _get(url, params=None, accept="application/json", host_delay=0.15, retries=6
                 return None
             if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
                 retry_after = e.headers.get("Retry-After", "")
-                time.sleep(int(retry_after) if retry_after.isdigit() else 15 * 2 ** attempt)
+                time.sleep(min(int(retry_after) if retry_after.isdigit() else 15 * 2 ** attempt, 60))
                 continue
             raise
         except (http.client.IncompleteRead, json.JSONDecodeError, TimeoutError, ConnectionError):
@@ -142,7 +142,7 @@ def pageviews_12m(title, today=None):
     t = urllib.parse.quote(title.replace(" ", "_"), safe="")
     data = _get(
         "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
-        f"{t}/monthly/{start:%Y%m%d}00/{end:%Y%m%d}00", host_delay=0.05)
+        f"{t}/monthly/{start:%Y%m%d}00/{end:%Y%m%d}00", host_delay=0.25, retries=3)
     return sum(i["views"] for i in (data or {}).get("items", []))
 
 
