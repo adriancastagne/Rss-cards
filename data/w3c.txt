@@ -1,2 +1,3 @@
-Mon Nov 30 09:40:51 UTC 2026
-validator unreachable
+Mon Nov 30 10:21:40 UTC 2026
+<m:validity>false</m:validity>
+      1 <text>Undefined media:content element: media:license</text>
