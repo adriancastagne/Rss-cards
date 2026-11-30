@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>Culture Cards</title>
+  <link>https://adriancastagne.github.io/Rss-cards/</link>
+  <description>One work, idea, or figure from art, music, literature, philosophy, science, or architecture: why it matters and what to notice, with sources.</description>
+  <language>en</language>
+  <atom:link href="https://adriancastagne.github.io/Rss-cards/feed.xml" rel="self" type="application/rss+xml" />
+  <lastBuildDate>Mon, 30 Nov 2026 03:57:48 -0600</lastBuildDate>
+  <generator>culture-cards</generator>
+  <item>
+    <title>TEST CARD 1 — Lorem ipsum (placeholder)</title>
+    <link>https://en.wikipedia.org/wiki/Lorem_ipsum</link>
+    <guid isPermaLink="false">https://www.wikidata.org/entity/Q0TEST0</guid>
+    <pubDate>Mon, 30 Nov 2026 09:57:48 +0000</pubDate>
+    <category>Art</category>
+    <description>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Notice: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</description>
+    <content:encoded><![CDATA[<figure><a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa.jpg?width=600" alt="Test image" width="600" /></a><figcaption>“Test image” by Test author, <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg">source</a>, <a href="https://commons.wikimedia.org/wiki/Commons:Licensing">Public domain</a></figcaption></figure>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+<p><strong>Notice:</strong> Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+<ul><li><a href="https://en.wikipedia.org/wiki/Lorem_ipsum">Wikipedia</a></li><li><a href="https://www.wikidata.org/wiki/Q1">Wikidata</a></li></ul>
+<p><small>Art</small></p>]]></content:encoded>
+    <media:content url="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa.jpg?width=600" medium="image" type="image/jpeg" width="600">
+      <media:title>Test image</media:title>
+      <media:credit role="author">Test author</media:credit>
+      <media:license type="text/html" href="https://commons.wikimedia.org/wiki/Commons:Licensing">Public domain</media:license>
+    </media:content>
+    <media:thumbnail url="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa.jpg?width=600" />
+  </item>
+  <item>
+    <title>TEST CARD 2 — Dolor sit amet (placeholder)</title>
+    <link>https://en.wikipedia.org/wiki/Lorem_ipsum</link>
+    <guid isPermaLink="false">https://www.wikidata.org/entity/Q0TEST1</guid>
+    <pubDate>Mon, 30 Nov 2026 08:57:48 +0000</pubDate>
+    <category>Music</category>
+    <description>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Notice: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</description>
+    <content:encoded><![CDATA[<figure><a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa.jpg?width=600" alt="Test image" width="600" /></a><figcaption>“Test image” by Test author, <a href="https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg">source</a>, <a href="https://commons.wikimedia.org/wiki/Commons:Licensing">Public domain</a></figcaption></figure>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+<p><strong>Notice:</strong> Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+<ul><li><a href="https://en.wikipedia.org/wiki/Lorem_ipsum">Wikipedia</a></li><li><a href="https://www.wikidata.org/wiki/Q1">Wikidata</a></li></ul>
+<p><small>Music</small></p>]]></content:encoded>
+    <media:content url="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa.jpg?width=600" medium="image" type="image/jpeg" width="600">
+      <media:title>Test image</media:title>
+      <media:credit role="author">Test author</media:credit>
+      <media:license type="text/html" href="https://commons.wikimedia.org/wiki/Commons:Licensing">Public domain</media:license>
+    </media:content>
+    <media:thumbnail url="https://commons.wikimedia.org/wiki/Special:FilePath/Mona_Lisa.jpg?width=600" />
+  </item>
+</channel>
+</rss>
