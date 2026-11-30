@@ -274,7 +274,7 @@ def gather(cand, log=print, check_links=True):
     return {
         "qid": cand["qid"], "title": title, "domain": cand["domain"], "century": cand["century"],
         "region": cand["region"], "country": cand.get("country"), "creator_qid": cand.get("creator_qid"),
-        "links": cand.get("links", []), "sitelinks": cand["sitelinks"], "pageviews": cand["pageviews"],
+        "links": cand.get("links", []), "part_of": cand.get("part_of", []), "sitelinks": cand["sitelinks"], "pageviews": cand["pageviews"],
         "residual": round(cand["residual"], 3), "score": cand["score"], "anniversary": cand.get("anniversary"),
         "linked_to": cand.get("linked_to"), "wikipedia": wiki, "media": media, "video": video,
         "sources": links, "facts": facts,

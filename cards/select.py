@@ -119,6 +119,7 @@ def describe(entity, domain, people, countries):
         "century": century, "country": country,
         "region": _country_region(country, countries),
         "creator_qid": creator, "links": sorted(links), "anniversaries": anniv,
+        "part_of": sorted({v["qid"] for v in S.claim_values(entity, "P361") if "qid" in v}),
         "has_image": bool(S.claim_values(entity, "P18")) or bool(S.claim_values(entity, "P3634"))
                      or bool(S.claim_values(entity, "P4610")),
     }
@@ -137,7 +138,11 @@ def build_pool(log=print, cache_path=None, quick=False):
         if not rows:
             log(f"pool: {domain}: no rows; domain skipped this cycle")
             continue
+        # Drop the very top (household names), then take a seeded random sample of the rest, so the pool
+        # spans the full range of canonicity instead of only the most-viewed subjects.
         rows.sort(key=lambda r: -int(r["sl"]))
+        rows = rows[int(len(rows) * config.POOL_SKIP_TOP):]
+        random.Random(f"{config.POOL_VERSION}-{date.today():%Y-%m}-{domain}").shuffle(rows)
         n = 0
         for r in rows:
             q = S.qid(r["item"])
@@ -197,7 +202,7 @@ def build_pool(log=print, cache_path=None, quick=False):
         c.update(describe(ents.get(c["qid"], {}), c["domain"], people, countries))
     cands = [c for c in cands if c["has_image"]]
     score_pool(cands)
-    return {"built": date.today().isoformat(), "quick": quick, "candidates": cands}
+    return {"built": date.today().isoformat(), "version": config.POOL_VERSION, "quick": quick, "candidates": cands}
 
 
 def load_or_build_pool(path, log=print, force=False, quick=False):
@@ -206,7 +211,7 @@ def load_or_build_pool(path, log=print, force=False, quick=False):
             pool = json.load(f)
         age = (date.today() - date.fromisoformat(pool["built"])).days
         # A quick pool is replaced by a full one as soon as a non-quick run starts.
-        if not force and age <= config.POOL_MAX_AGE_DAYS and (quick or not pool.get("quick")):
+        if not force and age <= config.POOL_MAX_AGE_DAYS and pool.get("version") == config.POOL_VERSION and (quick or not pool.get("quick")):
             return pool
     except (FileNotFoundError, KeyError, ValueError):
         pass
@@ -256,20 +261,42 @@ def admissible(cand, window_cards):
     return True, None
 
 
-def rank(pool, published, window_cards, recent60, pub_date):
+def same_series(a, b):
+    pa, pb = set(a.get("part_of", [])), set(b.get("part_of", []))
+    return bool(pa & pb) or a["qid"] in pb or b["qid"] in pa
+
+
+def rank(pool, published, window_cards, recent60, pub_date, relax=0):
+    """relax 0 = full rules; 1 = double the pageview cap, no canon floor; 2 = also allow series/creator repeats.
+    Stratum rules (domain/century/region) are never relaxed."""
     out = []
-    window_creators = {c.get("creator_qid") for c in window_cards if c.get("creator_qid")}
+    near = window_cards[-config.SAME_CREATOR_HARD_WINDOW:]
+    near_creators = {c.get("creator_qid") for c in near if c.get("creator_qid")}
+    cutoff = (pub_date - timedelta(days=config.LINK_MIN_AGE_DAYS)).isoformat()
+    old_recent = [r for r in recent60 if r["published_at"][:10] <= cutoff]
     for c in pool["candidates"]:
-        if c["qid"] in published or c.get("canon_pct", 0) < config.MIN_CANON_PERCENTILE:
+        if c["qid"] in published or (relax < 1 and c.get("canon_pct", 0) < config.MIN_CANON_PERCENTILE):
+            continue
+        if c["pageviews"] > config.PAGEVIEW_CAP * (2 if relax >= 1 else 1):
+            continue
+        if relax < 2 and (c.get("creator_qid") in near_creators or any(same_series(c, w) for w in window_cards[-config.WINDOW:])):
             continue
         ok, why = admissible(c, window_cards)
         if not ok:
             continue
         ab, anote = anniversary_bonus(c, pub_date)
-        lb, lnote = link_bonus(c, recent60)
+        lb, lnote = link_bonus(c, old_recent)
         s = config.W_CANON * c["canon_z"] + config.W_OBSCURITY * c["obscurity_z"] + ab + lb
-        if c.get("creator_qid") in window_creators:
-            s += config.W_SAME_CREATOR
         out.append({**c, "score": round(s, 3), "anniversary": anote, "linked_to": lnote})
     out.sort(key=lambda c: -c["score"])
     return out
+
+
+def rank_relaxing(pool, published, window_cards, recent60, pub_date, log=print):
+    for relax in (0, 1, 2):
+        ranked = rank(pool, published, window_cards, recent60, pub_date, relax)
+        if ranked:
+            if relax:
+                log(f"selection: relaxed soft rules to level {relax}")
+            return ranked
+    return []

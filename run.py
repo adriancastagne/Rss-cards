@@ -27,6 +27,11 @@ def log(msg):
     print(msg, flush=True)
 
 
+def vetoed():
+    f = DATA / "vetoed.txt"
+    return {l.split("#")[0].strip() for l in f.read_text().splitlines() if l.split("#")[0].strip()} if f.exists() else set()
+
+
 def review_on():
     f = REVIEW_DIR / "mode.txt"
     return f.exists() and f.read_text().strip().lower() == "on"
@@ -73,10 +78,10 @@ def make_dossiers(pool, led, count, when, log):
     """No-API mode: choose subjects, save their dossiers for hand-written text."""
     DOSSIERS.mkdir(exist_ok=True)
     window = led.recent(config.WINDOW - 1) + pending_dossiers(led)
-    taken = led.published_qids() | {d["qid"] for d in load_dossiers()}
+    taken = led.published_qids() | {d["qid"] for d in load_dossiers()} | vetoed()
     made = 0
     while made < count:
-        ranked = select.rank(pool, taken, window[-(config.WINDOW - 1):], led.since(config.LINK_LOOKBACK_DAYS, now=when), when.date())
+        ranked = select.rank_relaxing(pool, taken, window[-(config.WINDOW - 1):], led.since(config.LINK_LOOKBACK_DAYS, now=when), when.date(), log)
         log(f"{len(ranked)} admissible candidates; trying top {config.SHORTLIST}")
         for cand in ranked[: config.SHORTLIST]:
             log(f"trying {cand['qid']} {cand['enwiki']} (score {cand['score']}, {cand['domain']}, {cand['region']})")
@@ -111,7 +116,7 @@ def build_from_editorial(led, status, log):
 def publish_one(pool, led, when, status="published"):
     window = led.recent(config.WINDOW - 1)
     recent60 = led.since(config.LINK_LOOKBACK_DAYS, now=when)
-    ranked = select.rank(pool, led.published_qids(), window, recent60, when.date())
+    ranked = select.rank_relaxing(pool, led.published_qids() | vetoed(), window, recent60, when.date(), log)
     log(f"{len(ranked)} admissible candidates; trying top {config.SHORTLIST}")
     for cand in ranked[: config.SHORTLIST]:
         log(f"trying {cand['qid']} {cand['enwiki']} (score {cand['score']}, {cand['domain']}, {cand['region']})")

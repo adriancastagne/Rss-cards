@@ -28,7 +28,7 @@ def synthetic_pool(n=2400, seed=1):
         region = rng.choices(["west", "elsewhere", "unknown"], [78, 17, 5])[0]
         century = rng.choices([-5, 12, 15, 16, 17, 18, 19, 20, None], [2, 3, 6, 8, 10, 14, 28, 26, 3])[0]
         sl = int(math.exp(rng.uniform(math.log(15), math.log(250))))
-        pv = int(math.exp(0.9 * math.log(sl) + rng.gauss(8, 1.2)))
+        pv = int(math.exp(0.9 * math.log(sl) + rng.gauss(6.3, 1.2)))
         m, dd = rng.randint(1, 12), rng.randint(1, 28)
         cands.append({"qid": f"Q{1000 + i}", "domain": d, "sitelinks": sl, "pageviews": pv,
                       "enwiki": f"Item {i}", "century": century, "region": region,
@@ -59,7 +59,7 @@ class StratumTests(unittest.TestCase):
             for i in range(200):
                 window = led.recent(config.WINDOW - 1)
                 recent60 = led.since(config.LINK_LOOKBACK_DAYS, now=t)
-                ranked = select.rank(pool, led.published_qids(), window, recent60, t.date())
+                ranked = select.rank_relaxing(pool, led.published_qids(), window, recent60, t.date())
                 self.assertTrue(ranked, f"no admissible candidate at card {i}")
                 led.add(fake_card(ranked[0], t))
                 t += timedelta(days=2 if t.weekday() < 4 else 3)

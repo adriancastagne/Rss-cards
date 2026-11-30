@@ -25,13 +25,18 @@ LINK_LOOKBACK_DAYS = 60
 POOL_MAX_AGE_DAYS = 28  # rebuild the candidate pool monthly
 
 # ---- Scoring weights ----
-W_CANON = 0.5           # z-score of ln(sitelinks)
-W_OBSCURITY = 1.0       # negative z-score of pageview residual
+W_CANON = 1.0           # z-score of ln(sitelinks)
+W_OBSCURITY = 0.8       # negative z-score of pageview residual
 W_LINK = 0.75           # linked to a card from the last 60 days
 W_ANNIV = 0.6           # anniversary within the publication week
 W_ANNIV_ROUND = 1.2     # ... and it is a multiple of 25 years
 W_SAME_CREATOR = -1.5   # same creator in the current window
-MIN_CANON_PERCENTILE = 25
+MIN_CANON_PERCENTILE = 40
+PAGEVIEW_CAP = 60000      # English views / year; above this a subject is too familiar
+POOL_SKIP_TOP = 0.03      # fraction of the best-known subjects left out of the sample
+POOL_VERSION = 3          # bump to force a pool rebuild
+LINK_MIN_AGE_DAYS = 7     # a "connection" bonus only counts against cards at least this old
+SAME_CREATOR_HARD_WINDOW = 6  # no repeat creator within this many cards
 PAGEVIEW_SAMPLE_PER_DOMAIN = 200
 QUICK_SAMPLE_PER_DOMAIN = 30   # --quick: tiny pool for a fast first card
 SHORTLIST = 40
@@ -43,6 +48,7 @@ DOMAINS = {
 SELECT DISTINCT ?item ?sl ?article WHERE {{
   ?item wdt:P31 wd:{cls}; wikibase:sitelinks ?sl.
   FILTER(?sl >= 15)
+  MINUS {{ VALUES ?bad {{ wd:Q4989906 wd:Q5003624 }} ?item wdt:P31 ?bad. }}
   {_EN}
 }} LIMIT 3000""" for cls in ("Q3305213", "Q860861", "Q93184", "Q11060274")],
     "music": f"""
