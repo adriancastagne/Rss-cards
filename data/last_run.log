@@ -1,33 +1,31 @@
-pool: art: 200 candidates (of 894 above threshold)
-pool: music: 200 candidates (of 4000 above threshold)
-pool: literature: 200 candidates (of 1817 above threshold)
-pool: aphorism: 200 candidates (of 4522 above threshold)
-pool: philosophy: 200 candidates (of 1552 above threshold)
-pool: science: 200 candidates (of 2390 above threshold)
-pool: architecture: 200 candidates (of 1965 above threshold)
-pool: pageviews 0/1400
-pool: pageviews 200/1400
-pool: pageviews 400/1400
-pool: pageviews 600/1400
-pool: pageviews 800/1400
-pool: pageviews 1000/1400
-pool: pageviews 1200/1400
+ANTHROPIC_API_KEY not set: saving dossiers; text will be written by hand into editorial/
 955 admissible candidates; trying top 40
 trying Q209719 Second Book of Samuel (score 5.301, literature, unknown)
-Traceback (most recent call last):
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 133, in <module>
-    main()
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 108, in main
-    publish_one(pool, led, when, status)
-  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 66, in publish_one
-    card = compose.build_card(cand, EDITORIAL, when.isoformat(timespec="seconds"), log)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 273, in build_card
-    draft = write(title, cand["domain"], facts, cand["qid"], editorial_dir, log)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 235, in write
-    draft = claude_write(title, domain, facts, feedback)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Rss-cards/Rss-cards/cards/compose.py", line 205, in claude_write
-    raise RuntimeError("ANTHROPIC_API_KEY not set and no editorial override exists")
-RuntimeError: ANTHROPIC_API_KEY not set and no editorial override exists
+dossier saved: Second Book of Samuel — Gad
+954 admissible candidates; trying top 40
+trying Q1143049 Château de Montsoreau (score 4.569, architecture, west)
+skip Q1143049: required link failed
+trying Q1975029 First Book of Samuel (score 4.398, literature, unknown)
+dossier saved: First Book of Samuel — Samuel
+953 admissible candidates; trying top 40
+trying Q1143049 Château de Montsoreau (score 4.569, architecture, west)
+skip Q1143049: required link failed
+trying Q42258 Mirante do Vale (score 3.866, architecture, elsewhere)
+dossier saved: Mirante do Vale — Waldomiro Zarzur, 1960
+952 admissible candidates; trying top 40
+trying Q1143049 Château de Montsoreau (score 4.569, architecture, west)
+skip Q1143049: required link failed
+trying Q214619 The Little Mermaid (statue) (score 3.811, art, west)
+dossier saved: The Little Mermaid — Edvard Eriksen, 1913
+951 admissible candidates; trying top 40
+trying Q1143049 Château de Montsoreau (score 4.569, architecture, west)
+skip Q1143049: required link failed
+trying Q2844 Brasília (score 3.803, architecture, elsewhere)
+skip Q2844: required link failed
+trying Q18201640 Wikipedia Monument (score 3.668, art, elsewhere)
+dossier saved: Wikipedia Monument — Mihran Hakobjan, 2014
+no published cards yet: feed unchanged
+
+No cards yet.
+
+Link check: every URL in the feed returned HTTP 200.

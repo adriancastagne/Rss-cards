@@ -1,0 +1,66 @@
+{
+ "qid": "Q214619",
+ "title": "The Little Mermaid — Edvard Eriksen, 1913",
+ "domain": "art",
+ "century": 20,
+ "region": "west",
+ "country": "Q35",
+ "creator_qid": "Q525819",
+ "links": [
+  "Q11859",
+  "Q3543184",
+  "Q525819"
+ ],
+ "sitelinks": 84,
+ "pageviews": 101171,
+ "residual": -1.971,
+ "score": 3.811,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)",
+ "media": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Petite_sir%C3%A8ne_de_Copenhague_%28conforme_%C3%A0_la_loi_danoise%29.JPG/1280px-Petite_sir%C3%A8ne_de_Copenhague_%28conforme_%C3%A0_la_loi_danoise%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1200,
+  "height": 1030,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Petite_sir%C3%A8ne_de_Copenhague_(conforme_%C3%A0_la_loi_danoise).JPG",
+  "title": "Petite sirène de Copenhague (conforme à la loi danoise)",
+  "author": "Benoît Prieur",
+  "source": "https://commons.wikimedia.org/wiki/File:Petite_sir%C3%A8ne_de_Copenhague_(conforme_%C3%A0_la_loi_danoise).JPG",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q214619"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Statue_of_the_Little_Mermaid_(Copenhagen)"
+  ]
+ ],
+ "facts": {
+  "wd:label": "The Little Mermaid",
+  "wd:description": "1913 bronze statue by Edvard Eriksen in Copenhagen, Denmark",
+  "wd:P31": "instance of: sculpture",
+  "wd:P170": "creator: Edvard Eriksen",
+  "wd:P571": "inception: 1913",
+  "wd:P17": "country: Denmark",
+  "wd:P131": "located in: Copenhagen Municipality",
+  "wd:P276": "location: Langelinie",
+  "wd:P180": "depicts: woman; nudity; siren; sitting; navel; waist-length hair; flipper; breast",
+  "wd:P186": "material: bronze",
+  "wd:P136": "genre: nude; public art; statue",
+  "wd:P88": "commissioned by: Carl Jacobsen",
+  "wd:P144": "based on: The Little Mermaid",
+  "wd:P2048": "height: 125 centimetre",
+  "wd:sitelinks": "Wikipedia language editions: 84"
+ },
+ "created_at": "2026-11-30T14:48:03+00:00"
+}
