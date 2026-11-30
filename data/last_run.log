@@ -1,0 +1,48 @@
+pool: art: query FAILED (IncompleteRead(0 bytes read)); domain skipped this cycle
+pool: music: 400 candidates (of 4000 above threshold)
+pool: literature: query FAILED (Expecting ':' delimiter: line 23426 column 16 (char 638976)); domain skipped this cycle
+pool: philosophy: 400 candidates (of 1552 above threshold)
+pool: science: 400 candidates (of 2390 above threshold)
+pool: architecture: 400 candidates (of 1965 above threshold)
+pool: pageviews 0/1600
+pool: pageviews 200/1600
+pool: pageviews 400/1600
+pool: pageviews 600/1600
+pool: pageviews 800/1600
+pool: pageviews 1000/1600
+Traceback (most recent call last):
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 89, in <module>
+    main()
+  File "/home/runner/work/Rss-cards/Rss-cards/run.py", line 66, in main
+    pool = select.load_or_build_pool(DATA / "pool.json", log, force=args.rebuild_pool)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/select.py", line 184, in load_or_build_pool
+    pool = build_pool(log)
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/select.py", line 151, in build_pool
+    c["pageviews"] = S.pageviews_12m(c["enwiki"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/sources.py", line 135, in pageviews_12m
+    data = _get(
+           ^^^^^
+  File "/home/runner/work/Rss-cards/Rss-cards/cards/sources.py", line 30, in _get
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
