@@ -150,6 +150,34 @@ class ReviewFlowTests(unittest.TestCase):
             self.assertIn("Cards awaiting", review.sheet(led.staged_cards(), 4))
 
 
+class DossierFlowTests(unittest.TestCase):
+    def test_dossier_plus_editorial_becomes_staged_card(self):
+        import json as _json
+        import run as runmod
+        pool = synthetic_pool(30)
+        c = pool["candidates"][0]
+        dossier = {**fake_card(c, datetime(2026, 11, 30, tzinfo=timezone.utc)), "created_at": "2026-11-30T00:00:00+00:00",
+                   "facts": {"wd:label": "Thing", "wd:P571": "inception: 1975", "wd:P180": "depicts: river"}}
+        for k in ("why", "notice", "published_at"):
+            dossier.pop(k)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "dossiers").mkdir()
+            (tmp / "editorial").mkdir()
+            (tmp / "dossiers" / f"{c['qid']}.json").write_text(_json.dumps(dossier))
+            led = ledger.Ledger(tmp / "l.sqlite")
+            runmod.DOSSIERS, runmod.EDITORIAL = tmp / "dossiers", tmp / "editorial"
+            self.assertEqual(len(runmod.pending_dossiers(led)), 1)
+            runmod.build_from_editorial(led, "staged", lambda *_: None)  # no text yet: nothing happens
+            self.assertEqual(len(led.staged_cards()), 0)
+            (tmp / "editorial" / f"{c['qid']}.json").write_text(_json.dumps({
+                "why": {"text": "Made in 1975.", "sources": ["wd:P571"]},
+                "notice": {"text": "Watch the river.", "sources": ["wd:P180"]}}))
+            runmod.build_from_editorial(led, "staged", lambda *_: None)
+            self.assertEqual(len(led.staged_cards()), 1)
+            self.assertEqual(len(runmod.pending_dossiers(led)), 0)
+
+
 class FeedTests(unittest.TestCase):
     def test_feed_is_well_formed_rss_with_media(self):
         pool = synthetic_pool(60)

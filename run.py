@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import json
+import os
 
 from cards import config, compose, feed, ledger, report, review, select, sources
 
@@ -54,6 +55,57 @@ def apply_decision(led, log):
         led.set_status(q, "rejected")
     done.write_text(str(d["id"]))
     log(f"decision {d['id']}: published {len(approve)}, rejected {len(rejected)}")
+
+
+DOSSIERS = ROOT / "dossiers"
+
+
+def load_dossiers():
+    return [json.loads(f.read_text()) for f in sorted(DOSSIERS.glob("Q*.json"))] if DOSSIERS.exists() else []
+
+
+def pending_dossiers(led):
+    done = led.published_qids()
+    return [d for d in load_dossiers() if d["qid"] not in done]
+
+
+def make_dossiers(pool, led, count, when, log):
+    """No-API mode: choose subjects, save their dossiers for hand-written text."""
+    DOSSIERS.mkdir(exist_ok=True)
+    window = led.recent(config.WINDOW - 1) + pending_dossiers(led)
+    taken = led.published_qids() | {d["qid"] for d in load_dossiers()}
+    made = 0
+    while made < count:
+        ranked = select.rank(pool, taken, window[-(config.WINDOW - 1):], led.since(config.LINK_LOOKBACK_DAYS, now=when), when.date())
+        log(f"{len(ranked)} admissible candidates; trying top {config.SHORTLIST}")
+        for cand in ranked[: config.SHORTLIST]:
+            log(f"trying {cand['qid']} {cand['enwiki']} (score {cand['score']}, {cand['domain']}, {cand['region']})")
+            d = compose.gather(cand, log)
+            if d:
+                d["created_at"] = when.isoformat(timespec="seconds")
+                (DOSSIERS / f"{d['qid']}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+                taken.add(d["qid"])
+                window.append(d)
+                made += 1
+                log(f"dossier saved: {d['title']}")
+                break
+        else:
+            raise SystemExit("No candidate in the shortlist produced a usable dossier.")
+
+
+def build_from_editorial(led, status, log):
+    """Turn dossiers that now have an editorial/<QID>.json into staged or published cards. Offline."""
+    for d in pending_dossiers(led):
+        f = EDITORIAL / f"{d['qid']}.json"
+        if not f.exists():
+            continue
+        draft = json.loads(f.read_text())
+        errs = compose.validate(draft, d["facts"])
+        if errs:
+            log(f"editorial {d['qid']} rejected: {errs}")
+            continue
+        led.add(compose.finish(d, draft, d["created_at"]), status)
+        log(f"{status}: {d['title']}")
 
 
 def publish_one(pool, led, when, status="published"):
@@ -99,13 +151,18 @@ def main():
     led = ledger.Ledger(DATA / "ledger.sqlite")
     apply_decision(led, log)
     status = "staged" if review_on() else "published"
+    build_from_editorial(led, status, log)
     pool = None
     if not args.feed_only:
         pool = select.load_or_build_pool(DATA / "pool.json", log, force=args.rebuild_pool, quick=args.quick)
         now = datetime.now(timezone.utc).replace(microsecond=0)
-        for i in range(args.count):
-            when = now - timedelta(days=args.interval_days * (args.count - 1 - i))
-            publish_one(pool, led, when, status)
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            for i in range(args.count):
+                when = now - timedelta(days=args.interval_days * (args.count - 1 - i))
+                publish_one(pool, led, when, status)
+        else:
+            log("ANTHROPIC_API_KEY not set: saving dossiers; text will be written by hand into editorial/")
+            make_dossiers(pool, led, args.count, now, log)
 
     cards = led.all_cards()
     staged = led.staged_cards()

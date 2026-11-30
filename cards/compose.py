@@ -243,7 +243,8 @@ def write(title, domain, facts, qid, editorial_dir, log=print):
 
 # ---------------- assembly ----------------
 
-def build_card(cand, editorial_dir, published_at, log=print, check_links=True):
+def gather(cand, log=print, check_links=True):
+    """Everything about a candidate except the written text: the 'dossier'."""
     entity = S.entities([cand["qid"]])[cand["qid"]]
     media, extra = find_media(entity)
     if not media:
@@ -270,16 +271,29 @@ def build_card(cand, editorial_dir, published_at, log=print, check_links=True):
         return None
     if "wq:url" in facts:
         links.insert(2, ("Wikiquote", facts["wq:url"]))
-    draft = write(title, cand["domain"], facts, cand["qid"], editorial_dir, log)
-    if not draft:
-        return None
     return {
         "qid": cand["qid"], "title": title, "domain": cand["domain"], "century": cand["century"],
-        "region": cand["region"], "creator_qid": cand.get("creator_qid"), "links": cand.get("links", []),
-        "sitelinks": cand["sitelinks"], "pageviews": cand["pageviews"], "residual": round(cand["residual"], 3),
-        "score": cand["score"], "anniversary": cand.get("anniversary"), "linked_to": cand.get("linked_to"),
-        "published_at": published_at, "wikipedia": wiki, "media": media, "video": video,
-        "sources": links, "why": draft["why"], "notice": draft["notice"],
-        "aphorism": draft.get("aphorism"),
-        "facts": {k: v for k, v in facts.items() if k != "wq:page"},
+        "region": cand["region"], "country": cand.get("country"), "creator_qid": cand.get("creator_qid"),
+        "links": cand.get("links", []), "sitelinks": cand["sitelinks"], "pageviews": cand["pageviews"],
+        "residual": round(cand["residual"], 3), "score": cand["score"], "anniversary": cand.get("anniversary"),
+        "linked_to": cand.get("linked_to"), "wikipedia": wiki, "media": media, "video": video,
+        "sources": links, "facts": facts,
     }
+
+
+def finish(dossier, draft, published_at):
+    """Dossier + validated draft -> card."""
+    card = {k: v for k, v in dossier.items() if k != "facts"}
+    card.update({"published_at": published_at, "why": draft["why"], "notice": draft["notice"],
+                 "aphorism": draft.get("aphorism"),
+                 "facts": {k: v for k, v in dossier["facts"].items() if k != "wq:page"}})
+    return card
+
+
+def build_card(cand, editorial_dir, published_at, log=print, check_links=True):
+    """API path: gather, then let the editorial override or the Claude API write the text."""
+    d = gather(cand, log, check_links)
+    if not d:
+        return None
+    draft = write(d["title"], cand["domain"], d["facts"], cand["qid"], editorial_dir, log)
+    return finish(d, draft, published_at) if draft else None
