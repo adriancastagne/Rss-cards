@@ -3,6 +3,9 @@ name: Publish card
 on:
   schedule:
     - cron: "41 13 * * 1,3,5"   # Mon/Wed/Fri 13:41 UTC (07:41 Chicago in winter)
+  push:
+    branches: [main]
+    paths: [bootstrap.json]   # edit this file to start a one-off multi-card run
   workflow_dispatch:
     inputs:
       count:
@@ -36,22 +39,39 @@ jobs:
       - name: Publish
         id: run
         run: |
-          python run.py --count "${{ inputs.count || '1' }}" ${{ inputs.rebuild_pool && '--rebuild-pool' || '' }} 2>&1 | tee run.log
+          COUNT="${{ inputs.count }}"
+          if [ -z "$COUNT" ] && [ "${{ github.event_name }}" = push ]; then
+            COUNT=$(python -c "import json; print(json.load(open('bootstrap.json'))['count'])")
+          fi
+          python run.py --count "${COUNT:-1}" ${{ inputs.rebuild_pool && '--rebuild-pool' || '' }} 2>&1 | tee run.log
           exit ${PIPESTATUS[0]}
         continue-on-error: true
       - name: Commit ledger, pool and feed
         run: |
           git config user.name "culture-cards bot"
           git config user.email "actions@users.noreply.github.com"
+          mkdir -p data && cp run.log data/last_run.log
           git add data docs
           git diff --cached --quiet || git commit -m "Publish card $(date -u +%F)"
           git push
       - name: Validate feed with the W3C Feed Validation Service
+        id: w3c
+        continue-on-error: true
         run: |
-          sleep 90  # allow GitHub Pages to deploy
+          sleep 120  # allow GitHub Pages to deploy
           curl -s "https://validator.w3.org/feed/check.cgi?output=soap12&url=${FEED_BASE_URL}/feed.xml" -o w3c.xml || true
-          grep -o '<m:validity>[a-z]*</m:validity>' w3c.xml || echo "validator unreachable"
+          { date -u; grep -o '<m:validity>[a-z]*</m:validity>' w3c.xml || echo "validator unreachable";
+            grep -o '<text>[^<]*</text>' w3c.xml | sort | uniq -c; } | tee data/w3c.txt
           grep -q '<m:validity>true</m:validity>' w3c.xml
+      - name: Record validator result
+        if: always()
+        run: |
+          git pull -q --rebase || true
+          git add data/w3c.txt 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "W3C validation result $(date -u +%F)"; git push; }
+      - name: Fail if validation failed
+        if: steps.w3c.outcome != 'success'
+        run: exit 1
       - name: Fail if publishing, balance or link check failed
         if: steps.run.outcome != 'success'
         run: exit 1
