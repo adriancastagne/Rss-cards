@@ -1,0 +1,62 @@
+{
+ "qid": "Q702658",
+ "title": "Lion man of the Hohlenstein Stadel — Otto Völzing, 35000 BCE",
+ "domain": "art",
+ "century": -350,
+ "region": "west",
+ "country": "Q183",
+ "creator_qid": "Q2040871",
+ "links": [
+  "Q2040871",
+  "Q755548"
+ ],
+ "part_of": [],
+ "sitelinks": 36,
+ "pageviews": 14218,
+ "residual": -1.475,
+ "score": 2.749,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Lion-man_of_Hohlenstein-Stadel",
+ "media": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Loewenmensch1.jpg/1280px-Loewenmensch1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1200,
+  "height": 2134,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg",
+  "title": "Loewenmensch1",
+  "author": "Dagmar Hollmann",
+  "source": "https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Lion-man_of_Hohlenstein-Stadel"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q702658"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Lion man of the Hohlenstein Stadel",
+  "wd:description": "prehistoric ivory sculpture discovered in the Hohlenstein-Stadel, a cave in Germany",
+  "wd:P31": "instance of: sculpture",
+  "wd:P571": "inception: 35000 BCE; 38000 BCE",
+  "wd:P17": "country: Germany",
+  "wd:P276": "location: Museum Ulm; Germany",
+  "wd:P195": "collection: Museum Ulm",
+  "wd:P180": "depicts: man; demi-human; head; standing; mythical human-animal hybrid",
+  "wd:P186": "material: mammoth ivory",
+  "wd:P136": "genre: figurine",
+  "wd:P135": "movement: art of the Paleolithic",
+  "wd:P407": "language: no linguistic content",
+  "wd:P2048": "height: 31.1 centimetre",
+  "wd:P1343": "described by source: Everipedia",
+  "wd:sitelinks": "Wikipedia language editions: 36"
+ },
+ "created_at": "2026-12-02T15:52:56+00:00"
+}
