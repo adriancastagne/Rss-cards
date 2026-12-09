@@ -1,0 +1,61 @@
+{
+ "qid": "Q106399",
+ "title": "John Howard Northrop (1891–1987)",
+ "domain": "science",
+ "century": 20,
+ "region": "west",
+ "country": "Q30",
+ "creator_qid": null,
+ "links": [],
+ "part_of": [],
+ "sitelinks": 71,
+ "pageviews": 3906,
+ "residual": -1.992,
+ "score": 2.415,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/John_Howard_Northrop",
+ "media": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/John_Howard_Northrop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 1200,
+  "height": 1697,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Howard_Northrop.jpg",
+  "title": "John Howard Northrop",
+  "author": "Unknown authorUnknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Howard_Northrop.jpg",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/John_Howard_Northrop"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q106399"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:John_Howard_Northrop"
+  ]
+ ],
+ "facts": {
+  "wd:label": "John Howard Northrop",
+  "wd:description": "American biochemist (1891-1987)",
+  "wd:P31": "instance of: human",
+  "wd:P569": "born: 5 July 1891",
+  "wd:P570": "died: 27 May 1987",
+  "wd:P19": "place of birth: Yonkers",
+  "wd:P20": "place of death: Wickenburg",
+  "wd:P27": "citizenship: United States",
+  "wd:P101": "field of work: biochemistry",
+  "wd:P166": "award received: Nobel Prize in Chemistry; Daniel Giraud Elliot Medal; National Medal of Science; Fellow of the American Academy of Arts and Sciences",
+  "wd:P106": "occupation: chemist; biochemist; scientist; university teacher",
+  "wd:P1343": "described by source: Armenian Soviet Encyclopedia, vol. 8",
+  "wd:sitelinks": "Wikipedia language editions: 71"
+ },
+ "created_at": "2026-12-09T15:21:00+00:00"
+}
