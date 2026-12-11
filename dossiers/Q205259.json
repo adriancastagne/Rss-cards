@@ -1,0 +1,61 @@
+{
+ "qid": "Q205259",
+ "title": "Riace bronzes — Greeks, 460 BCE",
+ "domain": "art",
+ "century": -5,
+ "region": "elsewhere",
+ "country": "Q41",
+ "creator_qid": "Q539051",
+ "links": [
+  "Q539051"
+ ],
+ "part_of": [],
+ "sitelinks": 36,
+ "pageviews": 48046,
+ "residual": -0.258,
+ "score": 1.875,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Riace_bronzes",
+ "media": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Reggio_Calabria_-_Museo_archeologico_nazionale_-_Bronzi_di_Riace_-_11.jpg/1280px-Reggio_Calabria_-_Museo_archeologico_nazionale_-_Bronzi_di_Riace_-_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1200,
+  "height": 900,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Reggio_Calabria_-_Museo_archeologico_nazionale_-_Bronzi_di_Riace_-_11.jpg",
+  "title": "Reggio Calabria - Museo archeologico nazionale - Bronzi di Riace - 11",
+  "author": "Benjamin Smith",
+  "source": "https://commons.wikimedia.org/wiki/File:Reggio_Calabria_-_Museo_archeologico_nazionale_-_Bronzi_di_Riace_-_11.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Riace_bronzes"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q205259"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Riace_bronzes"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Riace bronzes",
+  "wd:description": "two ancient Greek sculptures",
+  "wd:P31": "instance of: sculpture; archaeological find",
+  "wd:P170": "creator: Greeks",
+  "wd:P571": "inception: 460 BCE; 460 BCE",
+  "wd:P276": "location: National Museum of Magna Græcia; Reggio Calabria",
+  "wd:P195": "collection: National Museum of Magna Græcia",
+  "wd:P180": "depicts: warrior",
+  "wd:P186": "material: bronze",
+  "wd:P136": "genre: Ancient Greece",
+  "wd:sitelinks": "Wikipedia language editions: 36"
+ },
+ "created_at": "2026-12-11T15:13:51+00:00"
+}

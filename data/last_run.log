@@ -1,15 +1,11 @@
 ANTHROPIC_API_KEY not set: saving dossiers; text will be written by hand into editorial/
-197 admissible candidates; trying top 40
-trying Q10509958 Grön eld (score 4.107, art, west)
-skip Q10509958: required link failed
+48 admissible candidates; trying top 40
 trying Q4115189 Wikipedia:Wikidata/Wikidata Sandbox (score 3.759, art, elsewhere)
 skip Q4115189: no reusable image
-trying Q43440 Giosuè Carducci (score 3.048, aphorism, west)
-skip Q43440: required link failed
-trying Q1111051 Colonne Vendôme (score 2.823, art, west)
-skip Q1111051: required link failed
-trying Q106399 John Howard Northrop (score 2.415, science, west)
-dossier saved: John Howard Northrop (1891–1987)
+trying Q552113 Venus of Dolní Věstonice (score 2.088, art, elsewhere)
+skip Q552113: required link failed
+trying Q205259 Riace bronzes (score 1.875, art, elsewhere)
+dossier saved: Riace bronzes — Greeks, 460 BCE
 no published cards yet: feed unchanged
 
 No cards yet.
