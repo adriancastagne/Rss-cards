@@ -1,0 +1,69 @@
+{
+ "qid": "Q1137682",
+ "title": "Trundholm Sun Chariot — 1400 BCE",
+ "domain": "art",
+ "century": -14,
+ "region": "west",
+ "country": "Q35",
+ "creator_qid": "Q134399444",
+ "links": [
+  "Q1269747",
+  "Q134399444",
+  "Q1606338",
+  "Q605601"
+ ],
+ "part_of": [
+  "Q1269747",
+  "Q1606338",
+  "Q605601"
+ ],
+ "sitelinks": 36,
+ "pageviews": 26997,
+ "residual": -0.834,
+ "score": 2.289,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Trundholm_sun_chariot",
+ "media": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Solvognen_DO-6865_2000.jpg/1280px-Solvognen_DO-6865_2000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1200,
+  "height": 863,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Solvognen_DO-6865_2000.jpg",
+  "title": "Solvognen DO-6865 2000",
+  "author": "Nationalmuseet, John Lee",
+  "source": "https://commons.wikimedia.org/wiki/File:Solvognen_DO-6865_2000.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Trundholm_sun_chariot"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q1137682"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Solvognen"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Trundholm Sun Chariot",
+  "wd:description": "late Nordic Bronze Age artifact discovered in Denmark",
+  "wd:P31": "instance of: archaeological artefact; archaeological find; sculpture",
+  "wd:P571": "inception: 1400 BCE",
+  "wd:P17": "country: Denmark",
+  "wd:P131": "located in: Copenhagen Municipality",
+  "wd:P276": "location: National Museum of Denmark",
+  "wd:P195": "collection: National Museum of Denmark",
+  "wd:P180": "depicts: sun chariot; horse-drawn vehicle",
+  "wd:P186": "material: bronze; gold",
+  "wd:P361": "part of: Nordic Bronze Age; Early Nordic Bronze Age; Danish Culture Canon",
+  "wd:sitelinks": "Wikipedia language editions: 36"
+ },
+ "created_at": "2026-12-16T14:27:36+00:00"
+}
