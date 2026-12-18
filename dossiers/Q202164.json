@@ -1,0 +1,58 @@
+{
+ "qid": "Q202164",
+ "title": "Makoto Kobayashi (born 1944)",
+ "domain": "science",
+ "century": 20,
+ "region": "elsewhere",
+ "country": "Q17",
+ "creator_qid": null,
+ "links": [],
+ "part_of": [],
+ "sitelinks": 67,
+ "pageviews": 7235,
+ "residual": -1.305,
+ "score": 1.814,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Makoto_Kobayashi",
+ "media": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Makoto_Kobayashi_20101223.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 1200,
+  "height": 1598,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Makoto_Kobayashi_20101223.jpg",
+  "title": "Makoto Kobayashi 20101223",
+  "author": "日本学士院",
+  "source": "https://commons.wikimedia.org/wiki/File:Makoto_Kobayashi_20101223.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Makoto_Kobayashi"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q202164"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Makoto_Kobayashi"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Makoto Kobayashi",
+  "wd:description": "Japanese theoretical physicist (1944–)",
+  "wd:P31": "instance of: human",
+  "wd:P569": "born: 7 April 1944",
+  "wd:P19": "place of birth: Nagoya",
+  "wd:P27": "citizenship: Japan",
+  "wd:P101": "field of work: particle physics",
+  "wd:P166": "award received: Order of Culture; Nobel Prize in Physics; High Energy and Particle Physics Prize; Person of Cultural Merit; Asahi Prize; Sakurai Prize; honorary doctor of the Shanghai Jiao Tong University; Nishina Memorial Prize",
+  "wd:P106": "occupation: theoretical physicist; physicist",
+  "wd:sitelinks": "Wikipedia language editions: 67"
+ },
+ "created_at": "2026-12-18T14:26:09+00:00"
+}
