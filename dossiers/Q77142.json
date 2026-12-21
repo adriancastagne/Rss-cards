@@ -1,0 +1,71 @@
+{
+ "qid": "Q77142",
+ "title": "Adolf Windaus (1876–1959)",
+ "domain": "science",
+ "century": 20,
+ "region": "west",
+ "country": "Q183",
+ "creator_qid": null,
+ "links": [
+  "Q5327",
+  "Q70554"
+ ],
+ "part_of": [],
+ "sitelinks": 65,
+ "pageviews": 5364,
+ "residual": -1.567,
+ "score": 3.087,
+ "anniversary": {
+  "prop": "P569",
+  "years": 150,
+  "date": "2026-12-25"
+ },
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Adolf_Windaus",
+ "media": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Windaus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 1200,
+  "height": 1671,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Windaus.jpg",
+  "title": "Windaus",
+  "author": "Unknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:Windaus.jpg",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Adolf_Windaus"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q77142"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Adolf_Otto_Reinhold_Windaus"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Adolf Windaus",
+  "wd:description": "German chemist (1876–1959)",
+  "wd:P31": "instance of: human",
+  "wd:P569": "born: 25 December 1876",
+  "wd:P570": "died: 9 June 1959",
+  "wd:P19": "place of birth: Berlin",
+  "wd:P20": "place of death: Göttingen",
+  "wd:P27": "citizenship: Germany",
+  "wd:P101": "field of work: organic chemistry",
+  "wd:P1066": "student of: Emil Fischer",
+  "wd:P802": "student: Adolf Butenandt",
+  "wd:P166": "award received: Commander's Cross of the Order of Merit of the Federal Republic of Germany; Pour le Mérite for Sciences and Arts order; Nobel Prize in Chemistry; Adolf-von-Baeyer Gold Medal; Goethe Medal for Art and Science; honorary member of the Physics Association (Frankfurt am Main, Germany)",
+  "wd:P106": "occupation: chemist; university teacher; physician",
+  "wd:P1343": "described by source: Armenian Soviet Encyclopedia; Neue Deutsche Biographie",
+  "wd:sitelinks": "Wikipedia language editions: 65",
+  "calc:anniversary": "150 years on 2026-12-25 since born"
+ },
+ "created_at": "2026-12-21T14:27:24+00:00"
+}
