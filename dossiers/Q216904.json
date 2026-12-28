@@ -1,0 +1,80 @@
+{
+ "qid": "Q216904",
+ "title": "Aleksis Kivi (1834–1872)",
+ "domain": "aphorism",
+ "century": 19,
+ "region": "elsewhere",
+ "country": "Q34266",
+ "creator_qid": null,
+ "links": [],
+ "part_of": [],
+ "sitelinks": 60,
+ "pageviews": 12974,
+ "residual": -1.367,
+ "score": 1.835,
+ "anniversary": {
+  "prop": "P570",
+  "years": 154,
+  "date": "2026-12-31"
+ },
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Aleksis_Kivi",
+ "media": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Aleksis_Kivi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "width": 1200,
+  "height": 1464,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aleksis_Kivi.jpg",
+  "title": "Aleksis Kivi",
+  "author": "Unknown author",
+  "source": "https://commons.wikimedia.org/wiki/File:Aleksis_Kivi.jpg",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Aleksis_Kivi"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q216904"
+  ],
+  [
+   "Wikiquote",
+   "https://en.wikiquote.org/wiki/Aleksis_Kivi"
+  ],
+  [
+   "IMSLP score",
+   "https://imslp.org/wiki/Category:Kivi,_Aleksis"
+  ],
+  [
+   "Project Gutenberg works",
+   "https://www.gutenberg.org/ebooks/author/3865"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Aleksis_Kivi"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Aleksis Kivi",
+  "wd:description": "national author of Finland (1834-1872)",
+  "wd:P31": "instance of: human",
+  "wd:P569": "born: 10 October 1834",
+  "wd:P570": "died: 31 December 1872",
+  "wd:P19": "place of birth: Palojoki",
+  "wd:P20": "place of death: Tuusula",
+  "wd:P27": "citizenship: Russian Empire",
+  "wd:P136": "genre: fiction literature; poetry",
+  "wd:P800": "notable work: The Seven Brothers; Heath Cobblers",
+  "wd:P106": "occupation: writer; playwright; poet; novelist",
+  "wd:P1343": "described by source: Great Soviet Encyclopedia (1969–1978); Writers in Finland 1809–1916",
+  "wd:sitelinks": "Wikipedia language editions: 60",
+  "wq:page": "Aleksis Kivi (October 10, 1834 - December 31, 1872), born Alexis Stenvall, was a Finnish author who wrote the first significant novel in the Finnish language, Seven Brothers (Finnish title: Seitsemän veljestä).\n\n\n== Quotes ==\nMinä elän.\nTranslation: \"I live.\"\nLast words\nEliel Aspelin-Haapkylä \"Aleksis Kiven elämäkerta\" in the book Seitsemän veljestä (Helsinki: Suomalaisen kirjallisuuden seura, 1949) p. XXXVIII.\nWhat is that land of hill and daleThat is so beautiful,The land aglow with summer days,Land with the northern lights ablaze,Whose beauty all the seasons share,What is that land so fair?There many thousand lakes are brightWith twinkling stars at nightThere many kanteles resoundAnd all around make hillsides singAnd on the golden heath firs ring:That is the Finnish land.\nThe Finnish Land.\nTo fall asleep in your embrace,Land of our dreams, what bliss,O you our cradle, you our grave,You the new hope we ever crave,Peninsula so beautiful,Finland for aye our all!\nThe Finnish Land.\nGrove of Tuoni, grove of night!There thy bed of sand is light.Thither my baby I lead.Mirth and joy each long hour yieldsIn the Prince of Tuoni's fieldsTending the Tuonela cattle.Mirth and joy my babe will know,Lulled to sleep at evening glowBy the pale Tuonela maiden.Surely joy hours will hold,Lying in thy cot of gold,Hearing the nightjar singing.Grove of Tuoni, grove of peace!There all strife and passion cease.Distant the treacherous world.\n\"Tuonen lehto, öinen lehto! / Siell' on hieno hietakehto, / Sinnepä lapseni saatan. // Siell' on lapsen lysti olla, / Tuonen herran vainiolla / Kaitsea Tuonelan karjaa. // Siell' on lapsen lysti olla, / Illan tullen tuuditella / Helmassa Tuonelan immen. // Onpa kullan lysti olla, / Kultakehdoss' kellahdella, / Kuullella kehräjälintuu. // Tuonen viita, rauhan viita! / Kaukana on vaino, riita, / Kaukana kavala maailma.\" (Äiti Aleksis Kiven kuvaamana, koonnut Ukko Kivistö, Turussa, kustannusosakeyhtiö Aura 1948)\nNow dig my graveBeneath the bay willows' boughsAnd with blackness cover it over again,There for evermoreGo from my domain:I wish to slumber in peace.\nWeariness.\n\n\n",
+  "wq:url": "https://en.wikiquote.org/wiki/Aleksis_Kivi",
+  "calc:anniversary": "154 years on 2026-12-31 since died"
+ },
+ "created_at": "2026-12-28T14:29:55+00:00"
+}
