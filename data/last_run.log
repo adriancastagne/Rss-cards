@@ -1,9 +1,21 @@
+pool: art: 200 candidates (of 852 above threshold)
+pool: music: 200 candidates (of 3880 above threshold)
+pool: literature: 200 candidates (of 1775 above threshold)
+pool: aphorism: 200 candidates (of 4429 above threshold)
+pool: philosophy: 200 candidates (of 1512 above threshold)
+pool: science: 200 candidates (of 2335 above threshold)
+pool: architecture: 200 candidates (of 1918 above threshold)
+pool: pageviews 0/1400
+pool: pageviews 200/1400
+pool: pageviews 400/1400
+pool: pageviews 600/1400
+pool: pageviews 800/1400
+pool: pageviews 1000/1400
+pool: pageviews 1200/1400
 ANTHROPIC_API_KEY not set: saving dossiers; text will be written by hand into editorial/
-24 admissible candidates; trying top 40
-trying Q552113 Venus of Dolní Věstonice (score 2.088, art, elsewhere)
-skip Q552113: required link failed
-trying Q216904 Aleksis Kivi (score 1.835, aphorism, elsewhere)
-dossier saved: Aleksis Kivi (1834–1872)
+273 admissible candidates; trying top 40
+trying Q60749353 Sphere (Las Vegas) (score 3.265, architecture, west)
+dossier saved: Sphere — Populous, 2023
 no published cards yet: feed unchanged
 
 No cards yet.

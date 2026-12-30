@@ -1,0 +1,60 @@
+{
+ "qid": "Q60749353",
+ "title": "Sphere — Populous, 2023",
+ "domain": "architecture",
+ "century": 21,
+ "region": "west",
+ "country": "Q30",
+ "creator_qid": "Q1082849",
+ "links": [
+  "Q1082849"
+ ],
+ "part_of": [],
+ "sitelinks": 31,
+ "pageviews": 189,
+ "residual": -5.114,
+ "score": 3.265,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Sphere_(Las_Vegas)",
+ "media": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Sphere-exosphere-on-Jan-26-2024.jpg/1280px-Sphere-exosphere-on-Jan-26-2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1200,
+  "height": 800,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sphere-exosphere-on-Jan-26-2024.jpg",
+  "title": "Sphere-exosphere-on-Jan-26-2024",
+  "author": "Y2kcrazyjoker4",
+  "source": "https://commons.wikimedia.org/wiki/File:Sphere-exosphere-on-Jan-26-2024.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Sphere_(Las_Vegas)"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q60749353"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Sphere_(venue)"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Sphere",
+  "wd:description": "music and entertainment arena in Las Vegas, Nevada, United States",
+  "wd:P31": "instance of: music venue; built structure; entertainment venue",
+  "wd:P84": "architect: Populous",
+  "wd:P571": "inception: 2023",
+  "wd:P17": "country: United States",
+  "wd:P131": "located in: Clark County",
+  "wd:P276": "location: Paradise",
+  "wd:P2048": "height: 366 foot",
+  "wd:sitelinks": "Wikipedia language editions: 31"
+ },
+ "created_at": "2026-12-30T14:42:09+00:00"
+}
