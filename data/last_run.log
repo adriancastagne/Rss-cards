@@ -1,21 +1,9 @@
-pool: art: 200 candidates (of 852 above threshold)
-pool: music: 200 candidates (of 3880 above threshold)
-pool: literature: 200 candidates (of 1775 above threshold)
-pool: aphorism: 200 candidates (of 4429 above threshold)
-pool: philosophy: 200 candidates (of 1512 above threshold)
-pool: science: 200 candidates (of 2335 above threshold)
-pool: architecture: 200 candidates (of 1918 above threshold)
-pool: pageviews 0/1400
-pool: pageviews 200/1400
-pool: pageviews 400/1400
-pool: pageviews 600/1400
-pool: pageviews 800/1400
-pool: pageviews 1000/1400
-pool: pageviews 1200/1400
 ANTHROPIC_API_KEY not set: saving dossiers; text will be written by hand into editorial/
-273 admissible candidates; trying top 40
-trying Q60749353 Sphere (Las Vegas) (score 3.265, architecture, west)
-dossier saved: Sphere — Populous, 2023
+272 admissible candidates; trying top 40
+trying Q1111051 Colonne Vendôme (score 3.162, art, west)
+skip Q1111051: required link failed
+trying Q191583 Royal Swedish Academy of Sciences (score 3.145, architecture, west)
+dossier saved: Royal Swedish Academy of Sciences — Axel Anderberg, 1739
 no published cards yet: feed unchanged
 
 No cards yet.

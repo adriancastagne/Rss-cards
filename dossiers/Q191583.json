@@ -1,0 +1,59 @@
+{
+ "qid": "Q191583",
+ "title": "Royal Swedish Academy of Sciences — Axel Anderberg, 1739",
+ "domain": "architecture",
+ "century": 18,
+ "region": "west",
+ "country": "Q34",
+ "creator_qid": "Q721287",
+ "links": [
+  "Q721287"
+ ],
+ "part_of": [],
+ "sitelinks": 63,
+ "pageviews": 30930,
+ "residual": -1.543,
+ "score": 3.145,
+ "anniversary": null,
+ "linked_to": null,
+ "wikipedia": "https://en.wikipedia.org/wiki/Royal_Swedish_Academy_of_Sciences",
+ "media": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Main_building_of_the_Royal_Swedish_Academy_of_Sciences_%28Kungliga_Vetenskapsakademien%29%2C_Frescati%2C_Norra_Djurg%C3%A5rden%2C_Stockholm.jpg/1280px-Main_building_of_the_Royal_Swedish_Academy_of_Sciences_%28Kungliga_Vetenskapsakademien%29%2C_Frescati%2C_Norra_Djurg%C3%A5rden%2C_Stockholm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "width": 1200,
+  "height": 671,
+  "mime": "image/jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Main_building_of_the_Royal_Swedish_Academy_of_Sciences_(Kungliga_Vetenskapsakademien),_Frescati,_Norra_Djurg%C3%A5rden,_Stockholm.jpg",
+  "title": "Main building of the Royal Swedish Academy of Sciences (Kungliga Vetenskapsakademien), Frescati, Norra Djurgården, Stockholm",
+  "author": "Hackspett",
+  "source": "https://commons.wikimedia.org/wiki/File:Main_building_of_the_Royal_Swedish_Academy_of_Sciences_(Kungliga_Vetenskapsakademien),_Frescati,_Norra_Djurg%C3%A5rden,_Stockholm.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "video": null,
+ "sources": [
+  [
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Royal_Swedish_Academy_of_Sciences"
+  ],
+  [
+   "Wikidata",
+   "https://www.wikidata.org/wiki/Q191583"
+  ],
+  [
+   "Wikimedia Commons category",
+   "https://commons.wikimedia.org/wiki/Category:Royal_Swedish_Academy_of_Sciences"
+  ]
+ ],
+ "facts": {
+  "wd:label": "Royal Swedish Academy of Sciences",
+  "wd:description": "Sweden's national academy of sciences",
+  "wd:P31": "instance of: academy of sciences; Swedish Royal Academies; building; national academy",
+  "wd:P84": "architect: Axel Anderberg",
+  "wd:P571": "inception: 2 June 1739",
+  "wd:P17": "country: Sweden",
+  "wd:P131": "located in: Stockholm Municipality",
+  "wd:P1343": "described by source: Otto's encyclopedia; Det villrådiga samhället. Kungliga Vetenskapsakademiens politiska och ekonomiska ideologi, 1739–1792.",
+  "wd:sitelinks": "Wikipedia language editions: 63"
+ },
+ "created_at": "2027-01-01T20:59:58+00:00"
+}
